@@ -31,6 +31,10 @@ Svaki album je folder u `public/images/radovi` (fajlovi `01.jpg`, `02.jpg`, ...)
 dimenzijama je u [src/lib/albums.json](src/lib/albums.json). Fotografije su web kopije (duža
 stranica 2560 px, JPEG 90) napravljene iz originala od 6000 px, koji nisu u repozitoriju.
 
+Manje verzije za sajt pravi [scripts/images.mjs](scripts/images.mjs) automatski prije `npm run dev` i
+`npm run build` (u `public/_img`), pa se Vercelova obrada slika ne koristi i ne troši limit.
+Za novu fotografiju dovoljno je dodati fajl i ponovo pokrenuti build.
+
 ## Razvoj
 
 ```bash

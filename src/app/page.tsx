@@ -9,6 +9,7 @@ import ServicesIndex from "@/components/ServicesIndex";
 import VideoReels from "@/components/VideoReels";
 import { album, photo } from "@/lib/albums";
 import type { Frame } from "@/lib/film";
+import imageLoader from "@/lib/image-loader";
 import { reels } from "@/lib/site-data";
 
 const featured = ["vjencanje-02", "bilijar", "vjencanje-08", "kakanjski-dani", "dr-karic", "dejanbaa"].map(album);
@@ -48,10 +49,8 @@ const film: Frame[] = (
     title: album(slug).title,
     src: p.src,
     aspect: p.w / p.h,
-    // The same optimized files next/image serves; the 3D scene picks the size it needs.
-    urls: [384, 640, 828, 1080].map(
-      (w) => [w, `/_next/image?url=${encodeURIComponent(p.src)}&w=${w}&q=90`] as [number, string],
-    ),
+    // The same files next/image serves; the 3D scene picks the size it needs.
+    urls: [384, 640, 828, 1200].map((width) => [width, imageLoader({ src: p.src, width })] as [number, string]),
   };
 });
 
